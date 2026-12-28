@@ -1,0 +1,46 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Wealk's Playground Framework",
+	"Description": "Gameplay framework for C++ and Blueprints: character, detection, object inspection, blackboard, signals, pooling, motion, language and logger.",
+	"Category": "Wealk's Playground",
+	"CreatedBy": "Wealk's Playground",
+	"CreatedByURL": "https://wealksplayground.com",
+	"DocsURL": "https://github.com/wealksplayground/framework-for-unreal",
+	"MarketplaceURL": "",
+	"SupportURL": "https://github.com/wealksplayground/framework-for-unreal/issues",
+	"EnabledByDefault": false,
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "WPFramework",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64"
+			]
+		},
+		{
+			"Name": "WPFrameworkEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "EngineCameras",
+			"Enabled": true
+		},
+		{
+			"Name": "EnhancedInput",
+			"Enabled": true
+		}
+	]
+}
