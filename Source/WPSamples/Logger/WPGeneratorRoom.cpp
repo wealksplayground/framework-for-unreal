@@ -14,6 +14,12 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogWPGenerator, Log, All);
 
+namespace
+{
+	// The name is also written as text, because a game packaged in Shipping does not have the category.
+	constexpr const TCHAR* GeneratorCategory = TEXT("LogWPGenerator");
+}
+
 AWPOverheatingGenerator::AWPOverheatingGenerator()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -152,7 +158,7 @@ void UWPLogViewerWidget::ShowSession(int32 Index)
 
 	// A session has the messages of the whole game, and the terminal only shows the ones of the generator.
 	TArray<FWPLogMessage> Messages = Logger->GetSession(Sessions[Index]);
-	Messages.RemoveAll([](const FWPLogMessage& Message) { return Message.Category != LogWPGenerator.GetCategoryName().ToString(); });
+	Messages.RemoveAll([](const FWPLogMessage& Message) { return Message.Category != GeneratorCategory; });
 
 	LinesBox->ClearChildren();
 	if (Messages.IsEmpty())

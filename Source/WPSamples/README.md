@@ -24,8 +24,8 @@ assets and hold tuning. `Shared/` has the base classes, the interface and the in
 
 ## Before playing
 
-- **Logger** is off by default. Switch it on in **Project Settings > Wealk's Playground > WP Project** and play again.
-  Without it, both maps still work and say how to do it.
+- **Logger** is on in this project, although the plugin leaves it off. It is in **Project Settings > Wealk's Playground >
+  WP Project**. Without it, both maps still work and say how to switch it on.
 - **Settings** uses the languages of **Included Languages**, in the same page.
 
 ---

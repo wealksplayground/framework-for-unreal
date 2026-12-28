@@ -11,6 +11,12 @@
 // The category lets every level through, because by default the engine discards the two lowest ones.
 DEFINE_LOG_CATEGORY_STATIC(LogWPDoor, All, All);
 
+namespace
+{
+	// The name is also written as text, because a game packaged in Shipping does not have the category.
+	constexpr const TCHAR* DoorCategory = TEXT("LogWPDoor");
+}
+
 void AWPLoggerOverview::BeginPlay()
 {
 	Logger = GetGameInstance()->GetSubsystem<UWPLoggerSubsystem>();
@@ -132,7 +138,7 @@ void AWPLoggerOverview::ReadLastSession()
 	// A session has the messages of the whole game, also the ones of the engine.
 	TArray<FWPLogMessage> Messages = Logger->GetSession(LastSession);
 	const int32 NumMessages = Messages.Num();
-	Messages.RemoveAll([](const FWPLogMessage& Message) { return Message.Category != LogWPDoor.GetCategoryName().ToString(); });
+	Messages.RemoveAll([](const FWPLogMessage& Message) { return Message.Category != DoorCategory; });
 	AddMessage(FString::Printf(TEXT("GetSession  →  %d messages, %d of LogWPDoor"), NumMessages, Messages.Num()));
 	for (int32 Index = FMath::Max(Messages.Num() - 6, 0); Index < Messages.Num(); ++Index)
 	{
